@@ -18,8 +18,8 @@ function Register() {
             if(response.data.success===true)
                  alert("Register success")
                  navigate("/login")
-        }catch(error){
-            console.log(error)
+            }catch(error){
+                console.log(error.response.data)
         }
     }
 

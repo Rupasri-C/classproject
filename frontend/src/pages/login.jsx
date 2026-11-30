@@ -1,12 +1,10 @@
 import { useState } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 function Login() {
 
-    const location = useLocation();
-
     const [Logindata, setFormdata] = useState({
-        username: "",
+        email: "",
         password: ""
     });
 
@@ -24,7 +22,7 @@ function Login() {
         const registerdata = location.state;
         console.log("Register data", registerdata);
         console.log("Login page", Logindata);
-        if (Logindata.username === registerdata.name &&
+        if (Logindata.email === registerdata.email &&
             Logindata.password === registerdata.password) {
             console.log("if success");
             navigate("/dashboard", {
@@ -46,8 +44,8 @@ function Login() {
             <h1 className="text-3xl font-bold text-center text-blue-600 mb-6">Login</h1>
             <form onSubmit={handleSubmit} className="space-y-5">
             <div> <label className="block text-gray-700 font-semibold mb-2">Username</label>
-             <input type="text" id="username" required  placeholder="Enter your Username"
-              name="username" onChange={handlechange} className="w-full border border-gray-300 
+             <input type="email" id="email" required  placeholder="Enter your email"
+              name="email" onChange={handlechange} className="w-full border border-gray-300 
               rounded-lg px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"/></div>
 
              <div><label className="block text-gray-700 font-semibold mb-2">Password</label>
