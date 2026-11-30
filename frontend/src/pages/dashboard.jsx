@@ -11,6 +11,11 @@ function Dashboard(){
     //     console.log(userdata);
     // }
 
+const checkendpoint=async()=>{
+    const response=await API.get("/api/get");
+    console.log(response.message);
+}
+
     useEffect(()=>{
         setUserdata(location.state);
         console.log(userdata);
