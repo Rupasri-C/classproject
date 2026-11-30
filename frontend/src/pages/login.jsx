@@ -51,7 +51,7 @@ function Login() {
               rounded-lg px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"/></div>
 
              <div><label className="block text-gray-700 font-semibold mb-2">Password</label>
-              <input type="password" id="password" required placeholder="Enter your password"
+              <input type="password" id="password" required placeholder="Enteryour password"
               name="password" onChange={handlechange} className="w-full border border-gray-300 
               rounded-lg px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"/></div>
 
