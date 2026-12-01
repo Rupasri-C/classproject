@@ -24,7 +24,7 @@ function Register() {
             console.log(error.response?.data || error.message);
             }
         }
-    }
+    
 
     return (
         <div className="min-h-screen flex flex-col items-center justify-center bg--100">
@@ -70,6 +70,6 @@ function Register() {
             </form>
         </div>
     );
-
+}
 
 export default Register;
