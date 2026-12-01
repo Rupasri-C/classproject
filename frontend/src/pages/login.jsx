@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 
 function Login() {
 
@@ -16,6 +17,8 @@ function Login() {
             [e.target.name]: e.target.value
         });
     }
+
+    const location = useLocation();
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -43,7 +46,7 @@ function Login() {
           <div className="w-full max-w-md bg-white shadow-lg rounded-xl p-8">
             <h1 className="text-3xl font-bold text-center text-blue-600 mb-6">Login</h1>
             <form onSubmit={handleSubmit} className="space-y-5">
-            <div> <label className="block text-gray-700 font-semibold mb-2">Username</label>
+            <div> <label className="block text-gray-700 font-semibold mb-2">Email</label>
              <input type="email" id="email" required  placeholder="Enter your email"
               name="email" onChange={handlechange} className="w-full border border-gray-300 
               rounded-lg px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"/></div>
