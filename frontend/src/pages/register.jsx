@@ -20,8 +20,9 @@ function Register() {
                  navigate("/login",{
                     state:data
                  })
-            }catch(error){
-                console.log(error.response.data)
+            }catch(error) {
+            console.log(error.response?.data || error.message);
+            }
         }
     }
 
@@ -69,6 +70,6 @@ function Register() {
             </form>
         </div>
     );
-}
+
 
 export default Register;
