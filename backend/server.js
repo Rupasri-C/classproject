@@ -17,6 +17,7 @@ app.use(express.json())
 
 app.use("/api/users", userRoutes);
 
+console.log("User routes connected");
 app.listen(5001,()=>{
     console.log("server is running on 5001");
     console.log("success!");

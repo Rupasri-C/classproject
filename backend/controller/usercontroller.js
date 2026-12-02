@@ -91,24 +91,23 @@ const loginUser = async(req,res)=>{
 
         const token=jwt.sign(
             {
-                id:user._id,
-                role:"user"
+                id:user._id
             },
                 process.env.JWT_SECRET,{
                 expiresIn:"1d"
             }
         )
-
+        console.log(token)
         res.status(200).json({
             success:true,
             message:"Login Successful",
-            data:token,
-            user:{
+            token:token,
+            user:({
                 id:user._id,
                 name:user.name,
                 email:user.email,
                 age:user.age
-            }
+            })
         });
 
     }catch(error){

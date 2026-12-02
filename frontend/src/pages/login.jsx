@@ -1,47 +1,42 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { useLocation } from "react-router-dom";
+import { useState } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
+import API from "../components/api";
 
 function Login() {
 
-    const [Logindata, setFormdata] = useState({
+    const navigate = useNavigate();
+    const location = useLocation();
+    const [logindata, setLogindata] = useState({
         email: "",
         password: ""
     });
 
-    const navigate = useNavigate();
-
-    function handlechange(e) {
-        setFormdata({
-            ...Logindata,
-            [e.target.name]: e.target.value
-        });
+    //function print() {
+    // console.log("Printing inside print function");
+    // console.log(logindata);
+  // }
+  function handlechange(e){
+    setLogindata({
+      ...logindata,
+      [e.target.name]:e.target.value
+    });
+  }
+ const handleSubmit = async (event) => {
+    event.preventDefault();
+    try{
+      const response = await API.post("/api/users/login", logindata)
+      if(response.data.success === true){
+        
+        localStorage.setItem("token", response.data.token)
+        
+        alert("login success");
+        navigate("/dashboard", {state: response.data.user})
+      }
+    } catch(error){
+      console.log(error.response.data);
     }
-
-    const location = useLocation();
-
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        const registerdata = location.state;
-        console.log("Register data", registerdata);
-        console.log("Login page", Logindata);
-        if (Logindata.email === registerdata.email &&
-            Logindata.password === registerdata.password) {
-            console.log("if success");
-            navigate("/dashboard", {
-                state: Logindata
-            });
-        } else {
-            alert("invalid input");
-        }
-    };
-
-    function print() {
-        console.log("Printing inside print function");
-        console.log(Logindata);
-    }
-
-    return (
+  };
+ return (
         <div className="min-h-screen flex items-center justify-center bg-gray-100">
           <div className="w-full max-w-md bg-white shadow-lg rounded-xl p-8">
             <h1 className="text-3xl font-bold text-center text-blue-600 mb-6">Login</h1>
@@ -59,14 +54,10 @@ function Login() {
               <button type="submit"  className="w-full bg-blue-600 text-white font-semibold py-3 
               rounded-lg hover:bg-blue-700 transition duration-300">Submit</button>
 
-             <button type="button" onClick={print}
-              className="w-full bg-gray-600 text-white font-semibold py-3 rounded-lg hover:bg-gray-700 
-              transition duration-300">Print</button>
-
+             
               </form>
             </div>
         </div>
     );
 }
-
 export default Login;
