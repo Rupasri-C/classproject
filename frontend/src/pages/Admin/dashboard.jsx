@@ -8,7 +8,9 @@ function AdminDashboard() {
     useEffect(()=>{
         const getdata=async()=>{
             try{
+                localStorage.setItem("token",response.data.token)
                 const response = await API.get("/api/user/getusers");
+
                 if(response.data.success===true){
                     setUserdata(response.data.data)
                 }else{
@@ -16,7 +18,8 @@ function AdminDashboard() {
                 }
 
             }catch(error){
-                console.log(error.response.data)
+                 console.log(error.response?.data || error.message);
+
             }
         };
         getdata();
