@@ -1,6 +1,6 @@
 const express = require("express")
 const router = express.Router();
-console.log("User routes loaded");
+console.log("user routes loaded");
 
 const {registerUser, loginUser} = require("../controller/authcontroller")
 
