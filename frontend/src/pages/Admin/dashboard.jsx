@@ -1,6 +1,6 @@
 function AdminDashboard() {
     return ( 
-        <h1>This is admin</h1>
+        <h1>This is Admin</h1>
      );
 }
 
