@@ -15,11 +15,32 @@ const errormiddleware = require("./middleware/errorhandlingmiddleware")
 
 const app=express()
 
+const allowedOrigins=[
+   "http://localhost:5173"
+]
+
+const corsOptions={
+    origin : function(origin,callback){
+        if(!origin){
+            return callback(null,true)
+        }
+        if(allowedOrigins.includes(origin)){
+            callback(null,true)
+        }else{
+            callback(new Error("Not allowed by cors"))
+        }
+    },
+    METHODS:["GET","PUT","POST","PATCH","DELETE"],
+    allowedHeader:["Content-type","Authorization"]
+
+}
+
 app.use(cors())
 app.use(express.json())
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use(errormiddleware)
+
 
 console.log("User routes connected");
 app.listen(5001,()=>{

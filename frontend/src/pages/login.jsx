@@ -52,7 +52,7 @@ function Login() {
             <h1 className="text-3xl font-bold text-center text-blue-600 mb-6">Login</h1>
             <form onSubmit={handleSubmit} className="space-y-5">
             <div> <label className="block text-gray-700 font-semibold mb-2">Email</label>
-             <input type="email" id="email" required  placeholder="Enter your email"
+             <input type="email" id="email" required  placeholder="Enter your Email"
               name="email" onChange={handlechange} className="w-full border border-gray-300 
               rounded-lg px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"/></div>
 

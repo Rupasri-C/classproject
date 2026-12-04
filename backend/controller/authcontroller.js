@@ -45,7 +45,7 @@ const registerUser = async(req,res)=>{
         if(error.message==="validationError"){
             res.status(400).json({
                 success: false,
-                message: " invalid",
+                message: " Invalid",
                 data: error.message
             })
         }
