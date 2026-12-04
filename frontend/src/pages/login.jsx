@@ -33,7 +33,7 @@ function Login() {
         const role = decode.role;
         console.log("Decoded Token:", decode);
         console.log("Role:", decode.role);
-        alert("login success");
+        alert("Login success");
         if(decode.role==="admin"){
           navigate("/admin/dashboard",{state:response.data})
         }else{
