@@ -36,7 +36,7 @@ function Register() {
 
             <form onSubmit={handleSubmit(onSubmit1)} className="flex flex-col gap-3 w-80" >
                 
-                <label htmlfor className="font-bold text-1.5xl">Name</label>
+                <label className="font-bold text-1.5xl">Name</label>
                 <input type="text"  placeholder="Enter your Name"
                     className="w-full border -gray-400 rounded-md p-3 outline-none focus:border-blue-500 
                     placeholder-pink-500"{...register("name")}/>
