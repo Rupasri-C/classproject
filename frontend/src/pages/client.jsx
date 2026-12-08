@@ -1,6 +1,6 @@
 const Client=() =>{
     return (
-        <h1>Client page</h1>
+        <h1>Client Page</h1>
     );
 }
 
