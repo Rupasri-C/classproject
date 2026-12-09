@@ -31,6 +31,8 @@ function App() {
   return (
     <BrowserRouter>
     <Routes>
+      
+      <Route path="/" element={<Navigate to="/register" />} />
       <Route path="/login" element={<Login/>}> </Route>
       <Route path="/tasks" element={<Tasks/>}> </Route>
       <Route path="/projects" element={<Projects/>}></Route> 
