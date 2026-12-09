@@ -23,14 +23,7 @@ router.patch("/updateduser",
     authmiddleware,
     authorizedrole("admin"),
     updateuserprofile
-)
-
-router.patch(
-    "/updateuser",
-    authmiddleware,
-    authorizedrole("admin"),
-    updateuserprofile
-)
+);
 
 router.post(
   "/upload-profile-photo",
@@ -38,7 +31,6 @@ router.post(
   upload.single("profilePhoto"),
   uploadProfilePhoto
 );
-
 
 router.get(
   "/get-profile-photo",
