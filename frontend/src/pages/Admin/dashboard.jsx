@@ -1,7 +1,104 @@
+import { useNavigate } from "react-router-dom";
+
 function AdminDashboard() {
-    return ( 
-        <h1>This is Admin</h1>
-     );
+
+    const navigate = useNavigate();
+
+    return (
+        <div className="min-h-screen bg-gray-100 p-6 md:p-10">
+
+            <div className="max-w-6xl mx-auto">
+
+                <div className="mb-10">
+                    <h1 className="text-3xl font-bold text-gray-800">
+                        Admin Dashboard
+                    </h1>
+
+                    <p className="text-gray-500 mt-2">
+                        Welcome, Administrator! Manage your application here.
+                    </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+                    {/* User Details */}
+                    <div className="bg-white p-8 rounded-xl shadow-md">
+                        <h2 className="text-xl font-semibold text-gray-800 mb-3">
+                            User Details
+                        </h2>
+
+                        <p className="text-gray-500 mb-6">
+                            View and manage all registered users.
+                        </p>
+
+                        <button
+                            onClick={() => navigate("/admin/userdetails")}
+                            className="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700"
+                        >
+                            View Users
+                        </button>
+                    </div>
+
+                    {/* Create Task */}
+                    <div className="bg-white p-8 rounded-xl shadow-md">
+                        <h2 className="text-xl font-semibold text-gray-800 mb-3">
+                            Create Task
+                        </h2>
+
+                        <p className="text-gray-500 mb-6">
+                            Create and assign tasks to registered users.
+                        </p>
+
+                        <button
+                            onClick={() => navigate("/tasks")}
+                            className="bg-green-600 text-white px-5 py-2 rounded-lg hover:bg-green-700"
+                        >
+                            Manage Tasks
+                        </button>
+                    </div>
+
+                    {/* Create Team */}
+                    <div className="bg-white p-8 rounded-xl shadow-md">
+                        <h2 className="text-xl font-semibold text-gray-800 mb-3">
+                            Create Team
+                        </h2>
+
+                        <p className="text-gray-500 mb-6">
+                            Create teams and manage team members.
+                        </p>
+
+                        <button
+                            onClick={() => navigate("/team")}
+                            className="bg-purple-600 text-white px-5 py-2 rounded-lg hover:bg-purple-700"
+                        >
+                            Manage Teams
+                        </button>
+                    </div>
+
+                    {/* Create Project */}
+                    <div className="bg-white p-8 rounded-xl shadow-md">
+                        <h2 className="text-xl font-semibold text-gray-800 mb-3">
+                            Create Project
+                        </h2>
+
+                        <p className="text-gray-500 mb-6">
+                            Create and manage your projects.
+                        </p>
+
+                        <button
+                            onClick={() => navigate("/projects")}
+                            className="bg-orange-600 text-white px-5 py-2 rounded-lg hover:bg-orange-700"
+                        >
+                            Manage Projects
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    );
 }
 
 export default AdminDashboard;

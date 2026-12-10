@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import API from "../components/api";
+import { useNavigate } from "react-router-dom";
 
 function Tasks() {
 
@@ -10,6 +11,8 @@ function Tasks() {
     const [editId, setEditId] = useState("");
     const [editDescription, setEditDescription] = useState("");
 
+    const navigate=useNavigate();
+    
     useEffect(() => {
     const getUsers = async () => {
         try {
@@ -190,6 +193,14 @@ return (
                     >
                         Create Task
                     </button>
+
+                    <button
+    type="button"
+    onClick={() => navigate("/admin/dashboard")}
+    className="bg-gray-600 hover:bg-gray-700 text-white px-5 py-3 rounded-lg"
+>
+    ← Back
+</button>
 
                 </form>
             </div>

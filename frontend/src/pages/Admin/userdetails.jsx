@@ -49,12 +49,17 @@ function AdminUserdetails() {
                         </p>
                     </div>
 
-                    <button
-                        onClick={() => navigate("/tasks")}
-                        className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold shadow-md transition"
-                    >
-                        + Create Task
-                    </button>
+                    <div className="flex gap-3">
+
+    <button
+    type="button"
+    onClick={() => navigate("/admin/dashboard")}
+    className="bg-gray-600 hover:bg-gray-700 text-white px-5 py-3 rounded-lg"
+>
+    ← Back
+</button>
+
+</div>
 
                 </div>
 
