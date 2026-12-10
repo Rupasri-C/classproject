@@ -8,25 +8,20 @@ const connectDB = require("./config/db");
 
 const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
+const taskRoutes = require("./routes/taskRoutes");
 const errormiddleware = require("./middleware/errorhandlingmiddleware");
 const limiter = require("./middleware/ratelimitmiddleware");
 
 const app = express();
 
 const allowedOrigins = [
-    "http://localhost:5174",
+    "http://localhost:5173",
     "https://classproject-2wdt.vercel.app"
 ];
 
 const corsOptions = {
-    origin: function (origin, callback) {
-        if (!origin || allowedOrigins.includes(origin)) {
-            callback(null, true);
-        } else {
-            callback(new Error("Not allowed by CORS"));
-        }
-    },
-    methods: ["GET", "PUT", "POST", "PATCH", "DELETE"],
+    origin: allowedOrigins,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
 };
 
@@ -36,7 +31,7 @@ app.use(limiter);
 
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
-
+app.use("/api/tasks", taskRoutes);
 app.use(errormiddleware);
 
 app.get("/", (req, res) => {
