@@ -191,7 +191,7 @@ function Projects() {
             );
 
             if (response.data.success) {
-                alert("Project deleted successfully!");
+                alert("project deleted successfully!");
 
                 fetchProjects();
             }

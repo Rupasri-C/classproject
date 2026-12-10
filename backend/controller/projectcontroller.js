@@ -135,7 +135,7 @@ const deleteProject = async (req, res) => {
 
         res.status(200).json({
             success: true,
-            message: "Project deleted successfully"
+            message: "project deleted successfully"
         });
 
     } catch (error) {
