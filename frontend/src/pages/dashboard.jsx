@@ -92,7 +92,7 @@ function Dashboard() {
         return (
             <div className="min-h-screen flex items-center justify-center bg-white">
                 <p className="text-red-600 font-semibold">
-                    Unable to load dashboard.
+                    unable to load dashboard.
                 </p>
             </div>
         );
