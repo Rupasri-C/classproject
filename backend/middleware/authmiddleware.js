@@ -49,7 +49,7 @@ const authmiddleware = async (req, res, next) => {
 
         return res.status(500).json({
             success: false,
-            message: "Authentication failed"
+            message: "Authentication failed!!"
         });
     }
 };

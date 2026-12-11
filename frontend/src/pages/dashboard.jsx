@@ -106,7 +106,7 @@ function Dashboard() {
 
             <div className="max-w-7xl mx-auto">
 
-                {/* Welcome */}
+                {/* Welcome all */}
 
                 <div className="bg-blue-50 border border-blue-100 rounded-xl p-6 mb-6">
 
