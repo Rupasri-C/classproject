@@ -1,6 +1,7 @@
 const Task = require("../models/tasks");
 const User = require("../models/user");
-
+const Team = require("../models/team");
+const Project = require("../models/project");
 const createTask = async (req, res) => {
 
     try {
@@ -59,7 +60,9 @@ const getAllTasks = async (req, res) => {
     try {
         const tasks = await Task.find()
             .populate("admin_id", "name email")
-            .populate("user_id", "name email");
+            .populate("user_id", "name email")
+            .populate("team_id", "team_name team_id")
+            .populate("project_id", "project_name");
 
         res.status(200).json({
             success: true,
@@ -74,13 +77,15 @@ const getAllTasks = async (req, res) => {
         });
     }
 };
-
 //user
 const getMyTasks = async (req, res) => {
     try {
         const tasks = await Task.find({
             user_id: req.user.id
-        }).populate("admin_id", "name email");
+        })
+            .populate("admin_id", "name email")
+            .populate("team_id", "team_name")
+            .populate("project_id", "project_name");
 
         res.status(200).json({
             success: true,

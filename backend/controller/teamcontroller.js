@@ -1,11 +1,22 @@
 const Team = require("../models/team");
 const User = require("../models/user");
+const Task = require("../models/tasks");
 
 const createTeam = async (req, res) => {
     try {
-        const { team_name, team_leader, team_members, description } = req.body;
+        const {
+            team_name,
+            team_leader,
+            team_members,
+            description
+        } = req.body;
 
-        if (!team_name || !team_leader || !team_members || !description) {
+        if (
+            !team_name ||
+            !team_leader ||
+            !Array.isArray(team_members) ||
+            !description
+        ) {
             return res.status(400).json({
                 success: false,
                 message: "Please provide all details"
@@ -65,7 +76,6 @@ const getAllTeams = async (req, res) => {
 
         res.status(200).json({
             success: true,
-            message: "Teams fetched successfully",
             data: teams
         });
 
@@ -76,10 +86,15 @@ const getAllTeams = async (req, res) => {
         });
     }
 };
-
 const updateTeam = async (req, res) => {
     try {
-        const { team_id, team_name, team_leader, team_members, description } = req.body;
+        const {
+            team_id,
+            team_name,
+            team_leader,
+            team_members,
+            description
+        } = req.body;
 
         const team = await Team.findOne({ team_id });
 
@@ -110,7 +125,6 @@ const updateTeam = async (req, res) => {
         });
     }
 };
-
 const deleteTeam = async (req, res) => {
     try {
         const { team_id } = req.params;

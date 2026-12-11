@@ -4,7 +4,9 @@ const crypto = require("crypto");
 const s3 = require("../config/s3");
 const { GetObjectCommand } = require("@aws-sdk/client-s3");
 const { getSignedUrl } = require("@aws-sdk/s3-request-presigner");
-
+const Team = require("../models/team");
+const Project = require("../models/project");
+const Task = require("../models/tasks");
 
 const getusers= async(req,res)=>{
     try{
@@ -178,4 +180,87 @@ const getProfilePhoto = async (req, res) => {
   }
 };
 
-module.exports = { getusers, getuserbyid, updateuserprofile , uploadProfilePhoto, getProfilePhoto}
+const getMyDashboard = async (req, res) => {
+    try {
+
+        const userId = req.user.id;
+
+        // Get logged-in user details
+        const user = await User.findById(userId)
+            .select("-password");
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found"
+            });
+        }
+
+        // Get teams where user is leader or member
+        const teams = await Team.find({
+            $or: [
+                { team_leader: userId },
+                { team_members: userId }
+            ]
+        })
+        .populate("team_leader", "name email")
+        .populate("team_members", "name email");
+
+        // Get projects assigned to user's teams
+        const teamIds = teams.map(team => team._id);
+
+        const projects = await Project.find({
+            team_id: { $in: teamIds }
+        }).populate("team_id", "team_name");
+
+        // Get tasks assigned to logged-in user
+        const tasks = await Task.find({
+            user_id: userId
+        })
+        .populate("project_id", "project_id project_name description start_date deadline status")
+        .populate("team_id", "team_id team_name")
+        .populate("user_id", "name email");
+
+        // Add user's position in each team
+        const teamDetails = teams.map(team => ({
+
+            team_id: team.team_id,
+            team_name: team.team_name,
+            description: team.description,
+
+            position: team.team_leader._id.toString() === userId.toString()
+                ? "Team Leader"
+                : "Team Member",
+
+            team_leader: team.team_leader,
+            team_members: team.team_members,
+
+            projects: projects.filter(project =>
+                project.team_id._id.toString() === team._id.toString()
+            )
+
+        }));
+
+        res.status(200).json({
+            success: true,
+            message: "Dashboard data fetched successfully",
+
+            data: {
+                user,
+                teams: teamDetails,
+                projects,
+                tasks
+            }
+        });
+
+    } catch (error) {
+
+        console.log(error);
+
+        res.status(500).json({
+            success: false,
+            message: "Failed to fetch dashboard data"
+        });
+    }
+};
+module.exports = { getusers, getuserbyid, updateuserprofile , uploadProfilePhoto, getProfilePhoto, getMyDashboard}

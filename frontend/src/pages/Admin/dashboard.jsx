@@ -39,21 +39,21 @@ function AdminDashboard() {
                         </button>
                     </div>
 
-                    {/* Create Task */}
+                    {/* Create Project */}
                     <div className="bg-white p-8 rounded-xl shadow-md">
                         <h2 className="text-xl font-semibold text-gray-800 mb-3">
-                            Create Task
+                            Create Project
                         </h2>
 
                         <p className="text-gray-500 mb-6">
-                            Create and assign tasks to registered users.
+                            Create Project and assign tasks to registered users.
                         </p>
 
                         <button
-                            onClick={() => navigate("/tasks")}
+                            onClick={() => navigate("/projects")}
                             className="bg-green-600 text-white px-5 py-2 rounded-lg hover:bg-green-700"
                         >
-                            Manage Tasks
+                            Create Project
                         </button>
                     </div>
 
@@ -75,21 +75,21 @@ function AdminDashboard() {
                         </button>
                     </div>
 
-                    {/* Create Project */}
+                    {/* MAnage Tasks */}
                     <div className="bg-white p-8 rounded-xl shadow-md">
                         <h2 className="text-xl font-semibold text-gray-800 mb-3">
-                            Create Project
+                            Manage Tasks
                         </h2>
 
                         <p className="text-gray-500 mb-6">
-                            Create and manage your projects.
+                            View and Manage the tasks.
                         </p>
 
                         <button
-                            onClick={() => navigate("/projects")}
+                            onClick={() => navigate("/tasks")}
                             className="bg-orange-600 text-white px-5 py-2 rounded-lg hover:bg-orange-700"
                         >
-                            Manage Projects
+                            Manage Tasks
                         </button>
                     </div>
 

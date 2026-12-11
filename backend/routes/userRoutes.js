@@ -2,7 +2,7 @@ const express = require("express")
 const router = express.Router();
 
 const {getusers, getuserbyid, updateuserprofile, 
-uploadProfilePhoto, getProfilePhoto} = require("../controller/usercontroller");
+uploadProfilePhoto, getProfilePhoto, getMyDashboard} = require("../controller/usercontroller");
 
 const authmiddleware = require("../middleware/authmiddleware");
 const authorizedrole = require("../middleware/rolemiddleware");
@@ -36,6 +36,12 @@ router.get(
   "/get-profile-photo",
   authmiddleware,
   getProfilePhoto
+);
+
+router.get(
+  "/mydashboard",
+  authmiddleware, 
+  getMyDashboard
 );
 
 module.exports = router;

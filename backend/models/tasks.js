@@ -20,10 +20,27 @@ const taskSchema = new mongoose.Schema({
         required: true
     },
 
-    description: {
-        type: String,
+    team_id: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Team",
         required: true
-    }
+    },
+
+    project_id: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Project",
+        required: true
+    },
+
+    description: {
+    type: String,
+    required: true
+},
+
+deadline: {
+    type: Date,
+    required: true
+}
 
 }, { timestamps: true });
 

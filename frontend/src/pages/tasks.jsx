@@ -4,28 +4,28 @@ import { useNavigate } from "react-router-dom";
 
 function Tasks() {
 
-    const [userdata, setUserdata] = useState([]);
-    const [userId, setUserId] = useState("");
-    const [description, setDescription] = useState("");
     const [tasks, setTasks] = useState([]);
     const [editId, setEditId] = useState("");
     const [editDescription, setEditDescription] = useState("");
 
-    const navigate=useNavigate();
-    
+    const navigate = useNavigate();
+
     useEffect(() => {
-    const getUsers = async () => {
+        getTasks();
+    }, []);
+
+    const getTasks = async () => {
         try {
             const token = localStorage.getItem("token");
 
-            const response = await API.get("/api/users/getusers", {
+            const response = await API.get("/api/tasks/getalltasks", {
                 headers: {
                     Authorization: `Bearer ${token}`
                 }
             });
 
             if (response.data.success === true) {
-                setUserdata(response.data.data);
+                setTasks(response.data.data);
             }
 
         } catch (error) {
@@ -33,294 +33,304 @@ function Tasks() {
         }
     };
 
-    getUsers();
-    getTasks();
-
-}, []);
-
-    
-const createTask = async (e) => {
-    e.preventDefault();
-
-    try {
-        const token = localStorage.getItem("token");
-
-        const response = await API.post("/api/tasks/create", {
-            user_id: userId,
-            description: description
-        }, {
-            headers: {
-                Authorization: `Bearer ${token}`
-            }
-        });
-
-        alert(response.data.message);
-
-        setUserId("");
-        setDescription("");
-
-        await getTasks();
-
-    } catch (error) {
-        console.log(error.response?.data || error.message);
-    }
-};
-
-
-    const getTasks = async () => {
-    try {
-        const token = localStorage.getItem("token");
-
-        const response = await API.get("/api/tasks/getalltasks", {
-            headers: {
-                Authorization: `Bearer ${token}`
-            }
-        });
-
-        if (response.data.success === true) {
-            setTasks(response.data.data);
-        }
-
-    } catch (error) {
-        console.log(error.response?.data || error.message);
-    }
-};
-
     const deleteTask = async (task_id) => {
-    try {
-        const token = localStorage.getItem("token");
+        try {
+            const token = localStorage.getItem("token");
 
-        const response = await API.delete(
-            `/api/tasks/delete/${task_id}`,
-            {
+            const response = await API.delete(
+                `/api/tasks/delete/${task_id}`,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
+            alert(response.data.message);
+
+            getTasks();
+
+        } catch (error) {
+            console.log(error.response?.data || error.message);
+        }
+    };
+
+    const updateTask = async (task_id) => {
+        try {
+            const token = localStorage.getItem("token");
+
+            const response = await API.patch("/api/tasks/update", {
+                task_id: task_id,
+                description: editDescription
+            }, {
                 headers: {
                     Authorization: `Bearer ${token}`
                 }
-            }
-        );
+            });
 
-        alert(response.data.message);
+            alert(response.data.message);
 
-        getTasks();
+            setEditId("");
+            setEditDescription("");
 
-    } catch (error) {
-        console.log(error.response?.data || error.message);
-    }
-};
+            getTasks();
 
-    const updateTask = async (task_id) => {
-    try {
-        const token = localStorage.getItem("token");
+        } catch (error) {
+            console.log(error.response?.data || error.message);
+        }
+    };
 
-        const response = await API.patch("/api/tasks/update", {
-            task_id: task_id,
-            description: editDescription
-        }, {
-            headers: {
-                Authorization: `Bearer ${token}`
-            }
-        });
+    return (
 
-        alert(response.data.message);
+        <div className="min-h-screen bg-white p-4 md:p-6">
 
-        setEditId("");
-        setEditDescription("");
+            <div className="max-w-7xl mx-auto bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 p-4 md:p-6 rounded-2xl border border-purple-100 shadow-sm">
 
-        getTasks();
+                {/* Header */}
 
-    } catch (error) {
-        console.log(error.response?.data || error.message);
-    }
-};
-
-return (
-    <div className="min-h-screen bg-white p-6">
-
-        <div className="max-w-6xl mx-auto">
-
-            <h1 className="text-3xl font-bold text-gray-800 mb-6">
-                Task Allocation
-            </h1>
-
-            <div className="bg-white border border-gray-200 rounded-lg p-6 mb-8">
-
-                <h2 className="text-xl font-semibold text-gray-800 mb-4">
-                    Create New Task
-                </h2>
-
-                <form onSubmit={createTask} className="space-y-4">
+                <div className="flex flex-col sm:flex-row justify-between items-center gap-3 mb-6">
 
                     <div>
-                        <label className="block text-gray-700 mb-2">
-                            Select User
-                        </label>
+                        <h1 className="text-2xl font-bold text-gray-800">
+                            Task Allocation
+                        </h1>
 
-                        <select
-                            value={userId}
-                            onChange={(e) => setUserId(e.target.value)}
-                            className="w-full border border-gray-300 rounded-md p-2"
-                            required
-                        >
-                            <option value="">Select User</option>
-
-                            {userdata
-                              .filter((user) => user.role === "user")
-                              .map((user) => (
-                              <option key={user._id} value={user._id}>
-                                {user.name} ({user.email})
-                              </option>
-                            ))}
-                        </select>
-                    </div>
-
-                    <div>
-                        <label className="block text-gray-700 mb-2">
-                            Task Description
-                        </label>
-
-                        <textarea
-                            value={description}
-                            onChange={(e) => setDescription(e.target.value)}
-                            placeholder="Enter task description"
-                            className="w-full border border-gray-300 rounded-md p-2"
-                            required
-                        />
+                        <p className="text-sm text-gray-500 mt-1">
+                            View and manage all assigned tasks
+                        </p>
                     </div>
 
                     <button
-                        type="submit"
-                        className="bg-blue-600 text-white px-5 py-2 rounded-md hover:bg-blue-700"
+                        onClick={() => navigate("/admin/dashboard")}
+                        className="bg-slate-700 hover:bg-slate-800 text-white px-5 py-2.5 rounded-lg text-sm font-medium shadow-sm"
                     >
-                        Create Task
+                        ← Back
                     </button>
 
-                    <button
-    type="button"
-    onClick={() => navigate("/admin/dashboard")}
-    className="bg-gray-600 hover:bg-gray-700 text-white px-5 py-3 rounded-lg"
->
-    ← Back
-</button>
+                </div>
 
-                </form>
-            </div>
+                {/* Task Statistics */}
 
-            <div className="border border-gray-200 rounded-lg p-6">
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-5">
 
-                <h2 className="text-xl font-semibold text-gray-800 mb-4">
-                    Allocated Tasks
-                </h2>
+                    <div className="bg-blue-100 border border-blue-200 rounded-xl p-4 shadow-sm">
 
-                <div className="overflow-x-auto">
+                        <p className="text-xs font-semibold text-blue-800">
+                            Total Tasks
+                        </p>
 
-                    <table className="w-full border-collapse">
+                        <h2 className="text-2xl font-bold text-blue-950 mt-1">
+                            {tasks.length}
+                        </h2>
 
-                        <thead>
-                            <tr className="bg-gray-100 text-left">
-                                <th className="border p-3">S.No</th>
-                                <th className="border p-3">Task ID</th>
-                                <th className="border p-3">User</th>
-                                <th className="border p-3">Description</th>
-                                <th className="border p-3">Action</th>
-                            </tr>
-                        </thead>
+                    </div>
 
-                        <tbody>
-                            {tasks.map((task, index) => (
-                                <tr key={task._id}>
+                    <div className="bg-purple-100 border border-purple-200 rounded-xl p-4 shadow-sm">
 
-                                    <td className="border p-3">
-                                        {index + 1}
-                                    </td>
+                        <p className="text-xs font-semibold text-purple-800">
+                            Assigned Members
+                        </p>
 
-                                    <td className="border p-3">
-                                        {task.task_id}
-                                    </td>
+                        <h2 className="text-2xl font-bold text-purple-950 mt-1">
+                            {new Set(tasks.map(task => task.user_id?._id).filter(Boolean)).size}
+                        </h2>
 
-                                    <td className="border p-3">
-                                        {task.user_id?.name}
-                                    </td>
+                    </div>
 
-                                    <td className="border p-3">
-                                        {editId === task.task_id ? (
-                                            <input
-                                                value={editDescription}
-                                                onChange={(e) => setEditDescription(e.target.value)}
-                                                className="w-full border rounded-md p-2"
-                                            />
-                                        ) : (
-                                            task.description
-                                        )}
-                                    </td>
+                    <div className="bg-pink-100 border border-pink-200 rounded-xl p-4 shadow-sm">
 
-                                    <td className="border p-3">
+                        <p className="text-xs font-semibold text-pink-800">
+                            Projects Involved
+                        </p>
 
-                                        {editId === task.task_id ? (
-                                            <div className="flex gap-2">
-                                                <button
-                                                    onClick={() => updateTask(task.task_id)}
-                                                    className="bg-green-600 text-white px-3 py-1 rounded"
-                                                >
-                                                    Save
-                                                </button>
+                        <h2 className="text-2xl font-bold text-pink-950 mt-1">
+                            {new Set(tasks.map(task => task.project_id?._id).filter(Boolean)).size}
+                        </h2>
 
-                                                <button
-                                                    onClick={() => {
-                                                        setEditId("");
-                                                        setEditDescription("");
-                                                    }}
-                                                    className="bg-gray-500 text-white px-3 py-1 rounded"
-                                                >
-                                                    Cancel
-                                                </button>
-                                            </div>
-                                        ) : (
-                                            <div className="flex gap-2">
-                                                <button
-                                                    onClick={() => {
-                                                        setEditId(task.task_id);
-                                                        setEditDescription(task.description);
-                                                    }}
-                                                    className="bg-blue-600 text-white px-3 py-1 rounded"
-                                                >
-                                                    Edit
-                                                </button>
+                    </div>
 
-                                                <button
-                                                    onClick={() => deleteTask(task.task_id)}
-                                                    className="bg-red-600 text-white px-3 py-1 rounded"
-                                                >
-                                                    Delete
-                                                </button>
-                                            </div>
-                                        )}
+                </div>
 
-                                    </td>
+                {/* Allocated Tasks */}
+
+                <div className="bg-violet-100 border border-violet-200 rounded-xl p-4 shadow-sm">
+
+                    <div className="flex flex-wrap justify-between items-center gap-2 mb-4">
+
+                        <div>
+                            <h2 className="text-lg font-bold text-violet-950">
+                                Allocated Tasks
+                            </h2>
+
+                            <p className="text-xs text-gray-600 mt-1">
+                                View and manage individual member tasks
+                            </p>
+                        </div>
+
+                        <span className="bg-white text-violet-700 text-xs font-semibold px-3 py-1.5 rounded-full">
+                            {tasks.length} Tasks
+                        </span>
+
+                    </div>
+
+                    <div className="overflow-x-auto rounded-lg">
+
+                        <table className="w-full border-collapse bg-white">
+
+                            <thead>
+
+                                <tr className="bg-indigo-100 text-indigo-900 text-left text-xs">
+
+                                    <th className="border border-indigo-200 p-3">S.No</th>
+                                    <th className="border border-indigo-200 p-3">Task ID</th>
+                                    <th className="border border-indigo-200 p-3">Member</th>
+                                    <th className="border border-indigo-200 p-3">Project</th>
+                                    <th className="border border-indigo-200 p-3">Team</th>
+                                    <th className="border border-indigo-200 p-3">Description</th>
+                                    <th className="border border-indigo-200 p-3">Action</th>
 
                                 </tr>
-                            ))}
 
-                            {tasks.length === 0 && (
-                                <tr>
-                                    <td colSpan="5" className="text-center p-5 text-gray-500">
-                                        No tasks allocated yet.
-                                    </td>
-                                </tr>
-                            )}
+                            </thead>
 
-                        </tbody>
+                            <tbody>
 
-                    </table>
+                                {tasks.map((task, index) => (
+
+                                    <tr
+                                        key={task._id}
+                                        className="odd:bg-white even:bg-purple-50 hover:bg-blue-50 transition text-sm"
+                                    >
+
+                                        <td className="border border-purple-100 p-3 text-gray-700">
+                                            {index + 1}
+                                        </td>
+
+                                        <td className="border border-purple-100 p-3">
+
+                                            <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded-md text-xs font-semibold whitespace-nowrap">
+                                                {task.task_id}
+                                            </span>
+
+                                        </td>
+
+                                        <td className="border border-purple-100 p-3 font-medium text-gray-800">
+                                            {task.user_id?.name || "N/A"}
+                                        </td>
+
+                                        <td className="border border-purple-100 p-3 text-gray-700">
+                                            {task.project_id?.project_name || "N/A"}
+                                        </td>
+
+                                        <td className="border border-purple-100 p-3">
+
+                                            <span className="bg-emerald-100 text-emerald-800 px-2 py-1 rounded-md text-xs font-medium">
+                                                {task.team_id?.team_name || "N/A"}
+                                            </span>
+
+                                        </td>
+
+                                        <td className="border border-purple-100 p-3 min-w-52">
+
+                                            {editId === task.task_id ? (
+
+                                                <input
+                                                    value={editDescription}
+                                                    onChange={(e) => setEditDescription(e.target.value)}
+                                                    className="w-full border border-orange-300 rounded-md p-2 bg-orange-50 outline-none focus:ring-2 focus:ring-orange-200"
+                                                />
+
+                                            ) : (
+
+                                                <div className="bg-orange-50 border border-orange-100 rounded-lg p-2 text-gray-700">
+                                                    {task.description}
+                                                </div>
+
+                                            )}
+
+                                        </td>
+
+                                        <td className="border border-purple-100 p-3">
+
+                                            {editId === task.task_id ? (
+
+                                                <div className="flex gap-2">
+
+                                                    <button
+                                                        onClick={() => updateTask(task.task_id)}
+                                                        className="bg-green-600 hover:bg-green-700 text-white px-3 py-1.5 rounded-md text-xs font-medium"
+                                                    >
+                                                        Save
+                                                    </button>
+
+                                                    <button
+                                                        onClick={() => {
+                                                            setEditId("");
+                                                            setEditDescription("");
+                                                        }}
+                                                        className="bg-gray-500 hover:bg-gray-600 text-white px-3 py-1.5 rounded-md text-xs font-medium"
+                                                    >
+                                                        Cancel
+                                                    </button>
+
+                                                </div>
+
+                                            ) : (
+
+                                                <div className="flex gap-2">
+
+                                                    <button
+                                                        onClick={() => {
+                                                            setEditId(task.task_id);
+                                                            setEditDescription(task.description);
+                                                        }}
+                                                        className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-md text-xs font-medium"
+                                                    >
+                                                        Edit
+                                                    </button>
+
+                                                    <button
+                                                        onClick={() => deleteTask(task.task_id)}
+                                                        className="bg-red-500 hover:bg-red-600 text-white px-3 py-1.5 rounded-md text-xs font-medium"
+                                                    >
+                                                        Delete
+                                                    </button>
+
+                                                </div>
+
+                                            )}
+
+                                        </td>
+
+                                    </tr>
+
+                                ))}
+
+                                {tasks.length === 0 && (
+
+                                    <tr>
+                                        <td
+                                            colSpan="7"
+                                            className="text-center p-8 text-gray-500 bg-white"
+                                        >
+                                            No tasks allocated yet.
+                                        </td>
+                                    </tr>
+
+                                )}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
 
                 </div>
 
             </div>
 
         </div>
-
-    </div>
-);
-
+    );
 }
 
 export default Tasks;
